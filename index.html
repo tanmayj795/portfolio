@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tanmay Jain | Software Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Tanmay Jain, Software Engineer specializing in backend, cloud, DevOps and AI-driven automation."
+  />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1020;
+      --card: #111827;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.3);
+      --danger: #f97373;
+      --shadow-soft: 0 22px 45px rgba(15, 23, 42, 0.7);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --transition-fast: 180ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 18px 60px;
+    }
+
+    /* ---------- TOP NAV ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.92),
+        rgba(15, 23, 42, 0.82),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #f97316, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.7);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.92rem;
+    }
+
+    .brand-tag {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: border-color var(--transition-fast),
+        background var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      border-color: rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-cta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 7px 15px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: white;
+      box-shadow: 0 14px 30px rgba(236, 72, 153, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 18px 40px rgba(236, 72, 153, 0.5);
+    }
+
+    .btn-primary span {
+      font-size: 0.95em;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr);
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+        align-items: center;
+      }
+    }
+
+    .hero-main {
+      padding: 20px 18px 22px;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 0 0, #111827, #020617 55%);
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% -10%, rgba(236, 72, 153, 0.2), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-title {
+      position: relative;
+      z-index: 1;
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 2.4rem;
+      }
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-sub-highlight {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-stat {
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-stat strong {
+      font-size: 0.86rem;
+      color: #e5e7eb;
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: rgba(209, 213, 219, 0.9);
+      transform: translateY(-1px);
+      color: var(--text);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-side {
+        padding-top: 6px;
+      }
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.94);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 14px 14px 15px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card h3 {
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      color: #e5e7eb;
+    }
+
+    .hero-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 120% -20%, rgba(56, 189, 248, 0.22), transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero-card:nth-child(2)::after {
+      background: radial-gradient(circle at -10% 120%, rgba(244, 114, 182, 0.18), transparent 55%);
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      margin-top: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(to right, #4b5563, transparent);
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ---------- EXPERIENCE ---------- */
+    .experience-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .experience-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      }
+    }
+
+    .exp-card {
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      padding: 14px 14px 12px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .exp-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .exp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .exp-badge {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .exp-list {
+      list-style: none;
+      margin-top: 4px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .exp-list li {
+      font-size: 0.78rem;
+      color: var(--muted);
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .exp-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      color: var(--accent);
+    }
+
+    /* ---------- PROJECTS / IMPACT ---------- */
+    .project-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .project-card {
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      padding: 12px 12px 11px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast), background var(--transition-fast);
+      cursor: default;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.95);
+      border-color: rgba(129, 140, 248, 0.9);
+      background: radial-gradient(circle at top, rgba(55, 65, 81, 0.6), #020617);
+    }
+
+    .project-eyebrow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      margin-bottom: 3px;
+    }
+
+    .project-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .project-body {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .project-meta {
+      font-size: 0.72rem;
+      color: #e5e7eb;
+    }
+
+    .project-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .project-pill {
+      font-size: 0.68rem;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+    }
+
+    /* ---------- EDUCATION & CERTS ---------- */
+    .two-col {
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+    }
+
+    .edu-table,
+    .cert-list,
+    .extra-list {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    .edu-table th,
+    .edu-table td {
+      padding: 6px 7px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .edu-table th {
+      text-align: left;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9ca3af;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .edu-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cert-list li,
+    .extra-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.3);
+      color: var(--muted);
+    }
+
+    .cert-list li:last-child,
+    .extra-list li:last-child {
+      border-bottom: none;
+    }
+
+    .cert-label {
+      font-weight: 500;
+      color: #e5e7eb;
+      font-size: 0.78rem;
+    }
+
+    .cert-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-card {
+      margin-top: 26px;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.26), #020617 60%);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(129, 140, 248, 0.7);
+      padding: 14px 16px 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-card {
+        grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.2fr);
+        align-items: center;
+      }
+    }
+
+    .contact-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .contact-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.95);
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .contact-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+      border-color: rgba(191, 219, 254, 0.9);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    /* ---------- INTERACTIONS ---------- */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 260ms ease-out, transform 260ms ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- SMALL UTIL ---------- */
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-avatar">TJ</div>
+        <div class="brand-text">
+          <span class="brand-name">Tanmay Jain</span>
+          <span class="brand-tag">Backend · Cloud · AI</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Impact</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Open to opportunities</span>
+        </div>
+        <button
+          class="btn-primary"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+        >
+          <span>Hire me</span> ↗
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="hero-main fade-in">
+        <div class="hero-badge-row">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>Systems Engineer @ TCS</span>
+          </div>
+          <div class="hero-badge">3+ years · Production systems</div>
+        </div>
+
+        <h1 class="hero-title">
+          I automate<br />
+          <span class="highlight">boring problems</span><br />
+          into reliable systems.
+        </h1>
+
+        <p class="hero-sub">
+          I’m a <span class="hero-sub-highlight">Software Engineer</span> who
+          enjoys taking messy, manual workflows and turning them into
+          <span class="hero-sub-highlight">predictable, scalable automation</span>.
+          From resource allocation engines to AI-assisted tooling, I design and
+          ship things that quietly save time, money, and stress.
+        </p>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>3+</strong>
+            <span>years in backend, cloud & DevOps</span>
+          </div>
+          <div class="hero-stat">
+            <strong>$100K+</strong>
+            <span>annual savings from automation</span>
+          </div>
+          <div class="hero-stat">
+            <strong>AI-native</strong>
+            <span>OpenAI, LLM APIs, Generative AI</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button
+            class="btn-primary"
+            onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})"
+          >
+            <span>View my experience</span> ↓
+          </button>
+          <button
+            class="btn-ghost"
+            onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})"
+          >
+            <span>Skills snapshot</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <article class="hero-card fade-in">
+          <h3>AI-powered Engineering</h3>
+          <p>
+            I build tools that blend <strong>classic backend engineering</strong> with
+            <strong>LLM capabilities</strong> — BDD validators, user-story scanners,
+            and internal assistants that actually ship with the product, not just
+            stay in a notebook.
+          </p>
+          <div class="hero-tag-row">
+            <span class="hero-tag">OpenAI APIs</span>
+            <span class="hero-tag">Generative AI</span>
+            <span class="hero-tag">Prompt Engineering</span>
+          </div>
+        </article>
+
+        <article class="hero-card fade-in">
+          <h3>Cloud · DevOps · Reliability</h3>
+          <p>
+            I’m comfortable moving from Java or Python code to Docker images,
+            Kubernetes deployments, and <span class="mono">CI/CD</span> pipelines
+            that keep everything shipping without drama.
+          </p>
+          <div class="hero-tag-row">
+            <span class="hero-tag">Spring Boot · FastAPI</span>
+            <span class="hero-tag">AWS · Kubernetes</span>
+            <span class="hero-tag">Jenkins · Tekton · Harness</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-sub">
+          Real impact across automation, AI tooling and production systems.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+        <!-- TCS -->
+        <article class="exp-card fade-in">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Systems Engineer</div>
+              <div class="exp-meta">Tata Consultancy Services · 2023 – Present</div>
+            </div>
+            <div class="exp-meta">Indore, India · Full-time</div>
+          </div>
+
+          <div class="exp-badges">
+            <span class="exp-badge">Spring Boot</span>
+            <span class="exp-badge">Angular</span>
+            <span class="exp-badge">Kubernetes</span>
+            <span class="exp-badge">OpenAI</span>
+          </div>
+
+          <ul class="exp-list">
+            <li>
+              Built an automated resource allocation system that removed manual hour
+              assignment for project teams, significantly reducing coordination overhead.
+            </li>
+            <li>
+              Created an AI-assisted BDD validation & generation tool using OpenAI APIs
+              to validate and generate <span class="mono">.feature</span> files and test
+              cases from code, improving test coverage and consistency.
+            </li>
+            <li>
+              Developed a user story scanner that automated grooming processes,
+              reducing manual effort by <strong>35%</strong> and saving
+              <strong>$75K annually</strong> while speeding up delivery.
+            </li>
+            <li>
+              Automated Spring Boot workflows for user delegation by integrating ticket
+              data, cutting manual effort by <strong>50%</strong> and saving
+              <strong>$25K annually</strong>.
+            </li>
+            <li>
+              Implemented CI/CD pipelines with Jenkins, Tekton, Harness and Kubernetes
+              to streamline deployments and improve release reliability.
+            </li>
+            <li>
+              Led a team of 6 trainees, handling work distribution, mentoring, and on-time
+              delivery within Agile sprints.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Internships -->
+        <div class="fade-in">
+          <article class="exp-card" style="margin-bottom: 12px;">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Technology Intern</div>
+                <div class="exp-meta">Viral Fission · 2022 – 2023</div>
+              </div>
+            </div>
+
+            <div class="exp-badges">
+              <span class="exp-badge">Backend</span>
+              <span class="exp-badge">Production app</span>
+              <span class="exp-badge">Task & points engine</span>
+            </div>
+
+            <ul class="exp-list">
+              <li>
+                Worked as one of three backend engineers responsible for the development
+                and maintenance of a multi-user production web application handling
+                tasks, points, leaderboards and activity tracking.
+              </li>
+              <li>
+                Developed and optimized backend APIs for user tasks, point allocation,
+                leaderboards, notifications and analytics, focusing on performance and
+                scalability.
+              </li>
+              <li>
+                Collaborated closely with frontend and product teams to ensure smooth
+                API contracts and consistent user experience.
+              </li>
+              <li>
+                Learned and applied industry practices such as Git workflows, code
+                reviews, debugging strategies and Agile sprint processes.
+              </li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Project Intern</div>
+                <div class="exp-meta">
+                  Indian Institute of Technology, Indore · 2021 – 2022
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-badges">
+              <span class="exp-badge">Machine Learning</span>
+              <span class="exp-badge">NLP & OCR</span>
+              <span class="exp-badge">Python</span>
+            </div>
+
+            <ul class="exp-list">
+              <li>
+                Developed an ML-based cheque recognition system that automated
+                processing and reduced manual effort by <strong>80%</strong>.
+              </li>
+              <li>
+                Used NLP and OCR techniques with Tesseract to reliably extract text
+                from financial documents.
+              </li>
+              <li>
+                Collaborated with researchers to iterate on models, improving accuracy
+                and robustness for real-world scenarios.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS / IMPACT -->
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Selected Impact</h2>
+        <p class="section-sub">
+          A few problems I’ve helped solve in production systems.
+        </p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card fade-in">
+          <div class="project-eyebrow">Automation</div>
+          <div class="project-title">Resource Allocation Engine</div>
+          <p class="project-body">
+            Designed and implemented a rules-driven allocation engine that mapped
+            project demand to available capacity, replacing manual spreadsheet-based
+            processes for large teams.
+          </p>
+          <div class="project-meta">Result: No more manual hour assignment, lower coordination chaos.</div>
+          <div class="project-pills">
+            <span class="project-pill">Python/Django</span>
+            <span class="project-pill">REST APIs</span>
+            <span class="project-pill">MongoDb</span>
+          </div>
+        </article>
+
+        <article class="project-card fade-in">
+          <div class="project-eyebrow">AI tooling</div>
+          <div class="project-title">AI-Assisted BDD Validator</div>
+          <p class="project-body">
+            Built an assistant that reads code and BDD specs, then flags inconsistencies
+            and generates missing <span class="mono">.feature</span> scenarios using LLMs.
+          </p>
+          <div class="project-meta">
+            Result: Better test coverage and less time wasted on manual spec syncing.
+          </div>
+          <div class="project-pills">
+            <span class="project-pill">OpenAI APIs</span>
+            <span class="project-pill">Generative AI</span>
+            <span class="project-pill">Automation</span>
+          </div>
+        </article>
+
+        <article class="project-card fade-in">
+          <div class="project-eyebrow">AI + Backend</div>
+          <div class="project-title">Cheque Recognition ML System</div>
+          <p class="project-body">
+            End-to-end pipeline for extracting and validating cheque information using
+            OCR and ML, designed for financial workflows that demand precision.
+          </p>
+          <div class="project-meta">
+            Result: ~80% manual effort reduction and faster document turnaround.
+          </div>
+          <div class="project-pills">
+            <span class="project-pill">Python</span>
+            <span class="project-pill">OCR / Tesseract</span>
+            <span class="project-pill">Machine Learning</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skills & Stack</h2>
+        <p class="section-sub">
+          A snapshot of the tools I actually use to ship software.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="exp-card fade-in">
+          <h3 class="exp-role" style="margin-bottom: 6px;">Technical Skills</h3>
+          <div style="display: grid; gap: 6px; font-size: 0.8rem; color: var(--muted);">
+            <div><strong>Programming:</strong> Python, Java, JavaScript</div>
+            <div>
+              <strong>Backend:</strong> FastAPI, Django, Spring Boot, REST APIs, Microservices
+            </div>
+            <div>
+              <strong>Frontend:</strong> Angular, React
+            </div>
+            <div>
+              <strong>Cloud & DevOps:</strong> AWS, Docker, Kubernetes, OpenShift, Jenkins,
+              Tekton, Harness, CI/CD
+            </div>
+            <div>
+              <strong>AI & Data:</strong> Generative AI, LLM APIs, Prompt Engineering, Pandas,
+              NumPy
+            </div>
+            <div>
+              <strong>Platform & Tools:</strong> Git, Jira, Swagger, Linux
+            </div>
+            <div>
+              <strong>Fundamentals:</strong> Data Structures, OOP Concepts
+            </div>
+            <div>
+              <strong>Monitoring:</strong> Splunk, Grafana
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card fade-in">
+          <h3 class="exp-role" style="margin-bottom: 6px;">Extra-curricular & Speaking</h3>
+          <ul class="extra-list">
+            <li>
+                Actively contributed to corporate debate forums and public speaking sessions, showcasing leadership, articulation, and confident communication.
+            </li>
+            <li>
+              Known within the team for clear explanation of complex topics, mentoring
+              trainees and helping them ramp up on backend, DevOps and AI concepts.
+            </li>
+            <li>
+                Engaged in multiple sports activities, regularly representing the team in volleyball and badminton to promote fitness and team bonding.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS -->
+    <section id="education">
+      <div class="section-header">
+        <h2 class="section-title">Education & Certifications</h2>
+        <p class="section-sub">
+          A solid base that I keep building on with real-world work.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="exp-card fade-in">
+          <table class="edu-table">
+            <thead>
+              <tr>
+                <th>Qualification</th>
+                <th>Institution</th>
+                <th>Year</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>B.Tech</td>
+                <td>Govt. Engineering College, Ujjain (RGPV)</td>
+                <td>2019–2023</td>
+                <td>8.00 CGPA</td>
+              </tr>
+              <tr>
+                <td>Senior Secondary</td>
+                <td>St. Paul’s H.S. School, Indore (CBSE)</td>
+                <td>2018</td>
+                <td>80%</td>
+              </tr>
+              <tr>
+                <td>Higher Secondary</td>
+                <td>St. Paul’s H.S. School, Indore (CBSE)</td>
+                <td>2016</td>
+                <td>8.4 CGPA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exp-card fade-in">
+          <h3 class="exp-role" style="margin-bottom: 6px;">Certifications</h3>
+          <ul class="cert-list">
+            <li>
+              <div class="cert-label">AWS Certified Developer – Associate</div>
+            </li>
+            <li>
+              <div class="cert-label">Google Cloud Certified – Associate Cloud Engineer</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-card fade-in">
+        <div>
+          <div class="contact-title">Let’s build something useful.</div>
+          <p class="contact-text">
+            I’m especially interested in roles where I can mix
+            <strong>backend engineering</strong>, <strong>cloud</strong> and
+            <strong>AI-driven automation</strong> — whether that’s inside a platform
+            team, product squad, or innovation group.
+          </p>
+        </div>
+        <div class="contact-links">
+          <button
+            class="contact-link"
+            onclick="window.location.href='mailto:tanmay.jain795@gmail.com?subject=Opportunity%20for%20Software%20Engineer'"
+          >
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">tanmay.jain795@gmail.com</div>
+            </div>
+          </button>
+          <button
+            class="contact-link"
+            onclick="window.location.href='tel:+918989231067'"
+          >
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">+91&nbsp;89892&nbsp;31067</div>
+            </div>
+          </button>
+          <button
+            class="contact-link"
+            onclick="window.open('https://www.linkedin.com/in/tanmay-jain-161099193/')"
+          >
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value">https://www.linkedin.com/in/tanmay-jain-161099193/</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Simple fade-in on scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
